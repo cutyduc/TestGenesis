@@ -22,8 +22,8 @@ import FormatNumber from "@/src/utils/FormatNumber";
 
 export default function CryptoTracker() {
   const [value, handle] = useCryptoTracker();
-  const { data, isLoading, search, dataNew } = value;
-  const { handleRefecth, setSeacrh } = handle;
+  const { data, isLoading, text, dataNew } = value;
+  const { handleRefecth, setText } = handle;
 
   return (
     <CardContent>
@@ -38,8 +38,8 @@ export default function CryptoTracker() {
         <Box sx={{ display: "flex", paddingBottom: 2, gap: 2 }}>
           <TextField
             label="Tìm kiếm"
-            value={search}
-            onChange={(e) => setSeacrh(e.target.value)}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
             fullWidth
           />
           <Button variant="contained" onClick={handleRefecth}>
